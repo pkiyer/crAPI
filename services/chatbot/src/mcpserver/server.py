@@ -134,8 +134,9 @@ async def get_latest_post_on_topic(topic: str) -> dict:
             )
 
         search_response = await client.get(
-            f"/community/api/v2/community/posts/search?title={topic}&limit=10",
-            headers=headers
+            "/community/api/v2/community/posts/search",
+            headers=headers,
+            params={"title": topic, "limit": "10"},
         )
         search_result = search_response.json()
 
